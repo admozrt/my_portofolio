@@ -141,6 +141,28 @@ export const projects: Project[] = [
     ]
   },
   {
+    id: 13,
+    title: 'Planner - Penjadwal Sesi Foto Fotografer',
+    description: 'Aplikasi web (PWA) bagi fotografer freelance untuk melihat dan mengatur jadwal sesi foto dalam tampilan hari, minggu, dan bulan. Memberi peringatan saat jadwal bentrok atau jeda antar sesi terlalu mepet, melacak status pekerjaan dari booking sampai hasil terkirim, mengirim pengingat lewat notifikasi browser dan Telegram, tersinkron ke Google/Apple Calendar, dan menyediakan halaman booking publik untuk klien. Berjalan di Cloudflare dengan biaya operasional nol.',
+    technologies: ['React', 'TypeScript', 'Hono', 'Cloudflare Workers', 'D1', 'Drizzle ORM', 'Better Auth', 'PWA', 'Telegram Bot'],
+    link: 'https://planner.dirakhmat.app',
+    gradient: 'from-slate-700 via-slate-800 to-zinc-900',
+    logo: '/images/projects/logos/planner.svg',
+    featured: true,
+    status: 'sedang_berjalan',
+    domain: 'Fotografi & Penjadwalan',
+    monitorStatus: 'LIVE',
+    metrics: [
+      { label: 'Biaya Operasional', value: 'Rp 0' },
+      { label: 'Kanal Pengingat', value: 'Push · Telegram' }
+    ],
+    logEntries: [
+      { timestamp: '07:30', message: 'Sesi wedding dijadwalkan' },
+      { timestamp: '07:32', message: 'Peringatan jadwal bentrok ditampilkan' },
+      { timestamp: '08:00', message: 'Pengingat H-1 terkirim lewat Telegram' }
+    ]
+  },
+  {
     id: 5,
     title: 'Undangan Pernikahan Digital',
     description: 'Kumpulan microsite undangan pernikahan yang dibangun sebagai proyek personal, masing-masing dengan tema visual, animasi, dan interaksi (countdown, galeri, e-gift) yang dirancang khusus per pasangan.',

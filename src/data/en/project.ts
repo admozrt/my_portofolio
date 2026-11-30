@@ -197,4 +197,19 @@ export const projectsEn: Partial<Record<number, Partial<Project>>> = {
       { timestamp: '08:20', message: 'BPHTB data verified with BPN' },
     ],
   },
+  13: {
+    title: 'Planner - Photo Session Scheduler for Photographers',
+    description:
+      'A web app (PWA) that helps freelance photographers see and manage their photo sessions in day, week, and month views. It warns about clashing bookings or gaps too short to travel, tracks each job from booking to delivered photos, sends reminders by browser notification and Telegram, syncs to Google/Apple Calendar, and offers a public booking page for clients. Runs on Cloudflare at zero operating cost.',
+    domain: 'Photography & Scheduling',
+    metrics: [
+      { label: 'Operating Cost', value: 'Rp 0' },
+      { label: 'Reminder Channels', value: 'Push · Telegram' },
+    ],
+    logEntries: [
+      { timestamp: '07:30', message: 'Wedding session scheduled' },
+      { timestamp: '07:32', message: 'Schedule clash warning shown' },
+      { timestamp: '08:00', message: 'D-1 reminder sent via Telegram' },
+    ],
+  },
 };
