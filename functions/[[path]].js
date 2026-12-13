@@ -135,7 +135,7 @@ const ROUTES = {
     match: (path) => /sayla/i.test(path) || /khairani/i.test(path),
     title: "Undangan Pernikahan Sayla & Khairani 💍",
     description:
-      "Dengan memohon rahmat Allah, kami mengundang Anda di hari bahagia kami. Minggu, 27 Desember 2026 · Akad 07.30 WITA · Resepsi 09.00 WITA",
+      "Dengan memohon rahmat Allah, kami mengundang Anda di hari bahagia kami. Minggu, 27 Desember 2026 · Aula H. Idak, Jl. Bukit Raya Barat, Banjarbaru",
     image: BASE + "/sayla/preview.jpg",
     imageW: "1200",
     imageH: "630",

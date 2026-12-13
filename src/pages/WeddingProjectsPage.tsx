@@ -103,7 +103,7 @@ const weddings: WeddingEntry[] = [
     names: 'Sayla & Khairani',
     date: new Date('2026-12-27T07:30:00+08:00'),
     dateLabel: '27 Desember 2026',
-    location: 'Kalimantan Selatan',
+    location: 'Banjarbaru, Kalimantan Selatan',
     cover: '/sayla/couple.webp',
     href: '/sayla-khairani',
     accent: '#b89a5e',
