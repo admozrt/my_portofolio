@@ -21,7 +21,7 @@ const DATE_LABEL = "Minggu, 27 Desember 2026";
 // Titik "Aula" di Google Maps (3d/4d dari tautan tempat yang dikirim klien).
 const MAP_LINK =
   "https://www.google.com/maps/place/Aula/@-3.4505174,114.8197861,19z/data=!4m6!3m5!1s0x2de681663e21ff8b:0x70b6ccd6d792787b!8m2!3d-3.4505171!4d114.8199334!16s%2Fg%2F11j1j6rq2d";
-const VENUE = ["Aula H. Idak", "Jl. Bukit Raya Barat", "Guntung Manggis, Landasan Ulin, Banjarbaru"];
+const VENUE = ["Aula H. Idak", "Jl. Bukit Raya Barat", "Loktabat, Kec. Banjarbaru Selatan, Kota Banjarbaru"];
 const MAP_EMBED_URL =
   "https://maps.google.com/maps?q=-3.4505171,114.8199334&t=&z=18&ie=UTF8&iwloc=&output=embed";
 
