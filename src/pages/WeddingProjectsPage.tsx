@@ -99,6 +99,17 @@ const weddings: WeddingEntry[] = [
     theme: 'Biru Putih',
   },
   {
+    id: 'sayla-khairani',
+    names: 'Sayla & Khairani',
+    date: new Date('2026-12-27T07:30:00+08:00'),
+    dateLabel: '27 Desember 2026',
+    location: 'Kalimantan Selatan',
+    cover: '/sayla/couple.webp',
+    href: '/sayla-khairani',
+    accent: '#b89a5e',
+    theme: 'Terhubung',
+  },
+  {
     id: 'dimas-laila',
     names: 'Dimas & Laila',
     date: new Date('2026-12-12T08:00:00+07:00'),

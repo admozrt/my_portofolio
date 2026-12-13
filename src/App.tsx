@@ -15,6 +15,7 @@ import { WeddingPageWisnuRatih } from './pages/wedding/WeddingPageWisnuRatih';
 import { WeddingPageSaufiAfifah } from './pages/wedding/WeddingPageSaufiAfifah';
 import { WeddingPageAmelSyarief } from './pages/wedding/WeddingPageAmelSyarief';
 import { WeddingPageNaylaDawi } from './pages/wedding/WeddingPageNaylaDawi';
+import { WeddingPageSaylaKhairani } from './pages/wedding/WeddingPageSaylaKhairani';
 import { WeddingProjectsPage } from './pages/WeddingProjectsPage';
 import { InstitutionalSolutionsPage } from './pages/InstitutionalSolutionsPage';
 import { CorePOSPage } from './pages/CorePOSPage';
@@ -106,6 +107,9 @@ const App: React.FC = () => {
         {/* Undangan Pernikahan (biru & putih, konsep /anggi-rezza): /nayla-dawi?to=NamaPengunjung */}
         <Route path="/nayla-dawi" element={<WeddingPageNaylaDawi />} />
         <Route path="/dawi-nayla" element={<RedirectKeepQuery to="/nayla-dawi" />} />
+        {/* Undangan Pernikahan (konsep "Terhubung"): /sayla-khairani?to=NamaPengunjung */}
+        <Route path="/sayla-khairani" element={<WeddingPageSaylaKhairani />} />
+        <Route path="/khairani-sayla" element={<RedirectKeepQuery to="/sayla-khairani" />} />
 
         {/* Showcase proyek undangan pernikahan */}
         <Route path="/project-wedding" element={<WeddingProjectsPage />} />

@@ -113,6 +113,7 @@ projects, clients, experience, and skills.
 | `/ajie-alya`       | Wedding — Ajie & Alya             |
 | `/anggi-rezza`     | Wedding — Anggi & Rezza           |
 | `/nayla-dawi`      | Wedding — Nayla & Dawi            |
+| `/sayla-khairani`  | Wedding — Sayla & Khairani        |
 | `/tito-wina`       | Wedding — Tito & Wina             |
 | `/dimas-laila`     | Wedding — Dimas & Laila           |
 | `/arya-sekar`      | Wedding — Arya & Sekar            |
