@@ -12,7 +12,7 @@ import "./WeddingPageSaylaKhairani.css";
  * foto. Struktur sama dengan undangan Anggi: cover → pembuka → mempelai →
  * acara → lokasi → galeri → penutup.
  *
- * Musik, rekening, dan IG belum ada: selama kosong bagiannya tidak dirender.
+ * IG belum ada: selama kosong bagiannya tidak dirender.
  */
 
 // ─── CONFIG ────────────────────────────────────────────────────────
@@ -25,8 +25,13 @@ const VENUE = ["Aula H. Idak", "Jl. Bukit Raya Barat", "Loktabat, Kec. Banjarbar
 const MAP_EMBED_URL =
   "https://maps.google.com/maps?q=-3.4505171,114.8199334&t=&z=18&ie=UTF8&iwloc=&output=embed";
 
-// Musik latar — isi mis. "/sayla/bg.mp3" bila file sudah tersedia.
-const AUDIO_SRC = "";
+// Musik latar: Bermuara (Rizky Febian feat. Mahalini), dipilih klien.
+const AUDIO_SRC = "/audio/sayla-bermuara.mp3";
+
+const GIFTS = [
+  { bank: "BCA", name: "Nor Sayla Rizqi", number: "7218025584" },
+  { bank: "SeaBank", name: "Muhammad Khairani", number: "901712441369" },
+];
 
 const COUPLE_PHOTO = "/sayla/couple.webp";
 const BRIDE_PHOTO = "/sayla/bride.webp";
@@ -129,6 +134,26 @@ const Reveal: React.FC<{
   const [ref, inView] = useInView<HTMLElement>(0.15);
   const cls = ["sk-reveal", d ? `d${d}` : "", inView ? "in" : "", className].filter(Boolean).join(" ");
   return React.createElement(as, { ref, className: cls }, children);
+};
+
+const GiftCard: React.FC<{ bank: string; name: string; number: string; d: 1 | 2 }> = ({ bank, name, number, d }) => {
+  const [copied, setCopied] = useState(false);
+  const copy = useCallback(() => {
+    navigator.clipboard?.writeText(number).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    });
+  }, [number]);
+  return (
+    <Reveal className="sk-gift__card" d={d}>
+      <span className="sk-mono sk-gift__bank">{bank}</span>
+      <span className="sk-gift__no">{number}</span>
+      <span className="sk-gift__name">a.n. {name}</span>
+      <button type="button" className="sk-btn sk-gift__copy" onClick={copy}>
+        {copied ? "Tersalin ✓" : "Salin nomor"}
+      </button>
+    </Reveal>
+  );
 };
 
 /** Section dengan node di kabel tepi kiri yang menyala saat dilewati. */
@@ -462,8 +487,24 @@ export const WeddingPageSaylaKhairani: React.FC = () => {
           </div>
         </Section>
 
+        {/* KADO */}
+        <Section className="sk-gift" label="06 · kado">
+          <Reveal as="h2" className="sk-title">
+            Tanda kasih
+          </Reveal>
+          <Reveal as="p" className="sk-body" d={1}>
+            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan tanda
+            kasih, Anda dapat memberikannya secara cashless.
+          </Reveal>
+          <div className="sk-gift__grid">
+            {GIFTS.map((g, i) => (
+              <GiftCard key={g.number} {...g} d={(i + 1) as 1 | 2} />
+            ))}
+          </div>
+        </Section>
+
         {/* PENUTUP */}
-        <Section className="sk-close" label="06 · terhubung">
+        <Section className="sk-close" label="07 · terhubung">
           <Reveal as="p" className="sk-body">
             Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk
             memberikan doa restu kepada kedua mempelai.

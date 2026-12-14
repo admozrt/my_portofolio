@@ -755,3 +755,42 @@
   .sk-route__pin,
   .sk-music.playing { animation: none !important; }
 }
+
+/* ─── KADO ─────────────────────────────────────────────────────── */
+.sk-gift__grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+@media (min-width: 640px) {
+  .sk-gift__grid { grid-template-columns: 1fr 1fr; }
+}
+.sk-gift__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 18px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+.sk-gift__bank {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.sk-gift__no {
+  font-family: var(--mono);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.sk-gift__name {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+.sk-wedding .sk-gift__copy {
+  margin-top: 8px;
+}
