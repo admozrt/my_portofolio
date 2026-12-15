@@ -26,6 +26,12 @@ import {
   Phone,
   Linkedin,
   Github,
+  WifiOff,
+  Cloud,
+  Printer,
+  MessageCircle,
+  Store,
+  Lock,
 } from 'lucide-react';
 import { SEOHead } from '../components/ui/SEOHead';
 
@@ -103,6 +109,18 @@ const FEATURES = [
   { icon: Smartphone, title: 'Mobile-First & Responsif', desc: 'Kasir, laporan, hingga riwayat transaksi nyaman dipakai dari HP atau tablet — bukan cuma desktop.' },
 ];
 
+/** Fitur aplikasi Android "ArmeaPOS Mobile" (offline-first, sinkron via Google Drive). */
+const MOBILE_FEATURES = [
+  { icon: WifiOff, title: 'Offline Penuh', desc: 'Jualan tetap jalan tanpa internet. Semua transaksi tersimpan di HP dan tidak ada yang hilang saat sinyal putus.' },
+  { icon: Cloud, title: 'Sinkron via Google Drive', desc: 'Tanpa server dan tanpa biaya langganan server — data antar-HP disalin lewat Google Drive milik usaha Anda sendiri.' },
+  { icon: Store, title: 'Multi-Outlet & Multi-HP', desc: 'Beberapa kasir dan cabang memakai data yang sama; owner memantau omzet semua outlet dari satu HP.' },
+  { icon: Lock, title: 'Login PIN per Peran', desc: 'Owner, Manajer, Kasir, dan Dapur masuk dengan PIN masing-masing, lengkap kunci otomatis bila PIN salah berulang.' },
+  { icon: MessageCircle, title: 'Struk via WhatsApp & PDF', desc: 'Kirim struk langsung ke nomor WhatsApp pelanggan, atau bagikan sebagai PDF.' },
+  { icon: Printer, title: 'Printer Bluetooth', desc: 'Cetak ke printer thermal ESC/POS 58 mm atau 80 mm, manual atau otomatis setelah bayar.' },
+  { icon: FileBarChart, title: 'Laporan di Saku', desc: 'Omzet, metode bayar, produk terlaris, dan per kasir per periode; ekspor PDF/CSV, riwayat per tanggal/bulan/tahun.' },
+  { icon: History, title: 'Open Bill & Stok', desc: 'Buka bill bayar nanti, ubah pesanan, batal/refund, kategori menu, serta stok yang otomatis berkurang saat terjual.' },
+];
+
 const SECTORS: { glyph: string; name: string; desc: string; tint: string; ink: string }[] = [
   { glyph: 'R', name: 'Retail / Minimarket', desc: 'Barcode, stok varian, multi-unit', tint: '#e2e6ec', ink: '#4e6079' },
   { glyph: 'F', name: 'F&B / Café / Resto', desc: 'Meja, open bill, dapur, modifier', tint: '#f1e4d3', ink: '#b4703b' },
@@ -121,7 +139,9 @@ const STEPS = [
 const FAQ = [
   { q: 'Apakah data tersimpan di server saya sendiri?', a: 'Ya. ArmeaPOS diinstal on-premise per klien — data sepenuhnya berada di infrastruktur Anda, bukan cloud multi-tenant pihak ketiga.' },
   { q: 'Bisa dipakai untuk lebih dari satu cabang?', a: 'Fondasi multi-cabang sudah dirancang dalam arsitektur sistem dan akan terus dikembangkan pada rilis berikutnya.' },
-  { q: 'Apakah mendukung printer struk thermal?', a: 'Struk digital sudah tersedia (cetak browser atau bagikan via WhatsApp); integrasi ESC/POS langsung ada di roadmap.' },
+  { q: 'Apakah mendukung printer struk thermal?', a: 'Ya. Aplikasi Android ArmeaPOS Mobile mencetak langsung ke printer thermal Bluetooth ESC/POS 58/80 mm. Di versi web, struk bisa dicetak dari browser atau dibagikan via WhatsApp.' },
+  { q: 'Apakah ada aplikasi Android?', a: 'Ada — ArmeaPOS Mobile, segera tersedia di Google Play. Aplikasi ini bekerja penuh tanpa internet dan menyinkronkan data antar-HP lewat Google Drive milik usaha Anda, tanpa server.' },
+  { q: 'Di mana data aplikasi Android disimpan?', a: 'Di HP Anda dan di folder ArmeaPOS pada Google Drive akun usaha Anda. Aplikasi hanya bisa mengakses file yang dibuatnya sendiri di Drive, dan kami tidak menyimpan data Anda. Detail ada di Kebijakan Privasi.' },
   { q: 'Bagaimana keamanan akun & data transaksi?', a: 'Otentikasi berbasis sesi dengan validasi ulang otomatis tiap 2 jam, kontrol akses granular per peran, dan pencatatan aktivitas (audit trail) untuk perubahan sensitif.' },
 ];
 
@@ -150,7 +170,7 @@ export const CorePOSPage: React.FC = () => {
         data={{
           title: 'ArmeaPOS by Dirakhmat — Sistem Kasir Dinamis Multi-Sektor',
           description:
-            'Satu platform kasir untuk Retail, F&B, Jasa, Apotek, dan Koperasi — dikonfigurasi bukan dibangun ulang. RBAC granular, stok FEFO, struk digital, dan dashboard real-time.',
+            'Satu platform kasir untuk Retail, F&B, Jasa, Apotek, dan Koperasi — kini juga aplikasi Android ArmeaPOS Mobile yang jalan offline dan sinkron via Google Drive. RBAC granular, stok FEFO, struk WhatsApp, printer Bluetooth, dan laporan real-time.',
           keywords: [
             'ArmeaPOS',
             'Sistem Kasir',
@@ -163,6 +183,8 @@ export const CorePOSPage: React.FC = () => {
             'Kasir Apotek',
             'Kasir Koperasi',
             'Software Kasir Indonesia',
+            'Aplikasi Kasir Android',
+            'Kasir Offline',
             'Dirakhmat',
           ],
           author: "Adi Rakhmatullah Ma'arif",
@@ -191,6 +213,7 @@ export const CorePOSPage: React.FC = () => {
           <div className="flex shrink-0 items-center gap-3">
             <nav className="hidden items-center gap-6 md:flex">
               <a href="#fitur" className="text-[13.5px] font-semibold text-corepos-ink-soft transition-colors hover:text-corepos-ink">Fitur</a>
+              <a href="#android" className="text-[13.5px] font-semibold text-corepos-ink-soft transition-colors hover:text-corepos-ink">Android</a>
               <a href="#sektor" className="text-[13.5px] font-semibold text-corepos-ink-soft transition-colors hover:text-corepos-ink">Sektor</a>
               <a href="#faq" className="text-[13.5px] font-semibold text-corepos-ink-soft transition-colors hover:text-corepos-ink">FAQ</a>
             </nav>
@@ -303,6 +326,63 @@ export const CorePOSPage: React.FC = () => {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* ---------------- Aplikasi Android ---------------- */}
+      <section id="android" className="relative overflow-hidden bg-corepos-ink py-28 text-corepos-cream">
+        <div aria-hidden className="pointer-events-none absolute -right-32 top-20 h-[420px] w-[420px] rounded-full bg-corepos-accent opacity-30 blur-[120px]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1fr_auto]">
+          <div>
+            <Reveal>
+              <span className="text-[13px] font-bold uppercase tracking-[0.14em] text-corepos-gold/70">Aplikasi Android</span>
+              <h2 className="mt-3 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
+                ArmeaPOS Mobile — <span className="italic text-corepos-gold">kasir di HP, tetap jalan tanpa internet</span>
+              </h2>
+              <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-corepos-gold/60">
+                Versi Android ArmeaPOS untuk warung, kedai kopi, dan toko dengan satu atau banyak cabang. Tidak perlu server
+                atau langganan hosting: data tersimpan di HP dan disinkronkan lewat Google Drive milik usaha Anda.
+              </p>
+            </Reveal>
+
+            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {MOBILE_FEATURES.map((f, i) => (
+                <Reveal key={f.title} delay={(i % 2) * 80}>
+                  <div className="flex h-full gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                    <div className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-corepos-gold/15 text-corepos-gold">
+                      <f.icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-[15px] font-extrabold text-corepos-cream">{f.title}</h3>
+                      <p className="mt-1 text-[13px] leading-relaxed text-corepos-gold/60">{f.desc}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={120} className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <div className="inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-black/30 px-5 py-3">
+                <Smartphone className="h-6 w-6 text-corepos-gold" />
+                <div className="leading-tight">
+                  <div className="text-[11px] uppercase tracking-wider text-corepos-gold/60">Segera hadir di</div>
+                  <div className="text-[16px] font-bold text-corepos-cream">Google Play</div>
+                </div>
+              </div>
+              <div className="text-[12.5px] leading-relaxed text-corepos-gold/50">
+                Android 7.0 ke atas · Bahasa Indonesia
+                <br />
+                {/* Halaman statis (public/armeapos/privacy) — pakai <a>, bukan <Link>. */}
+                <a href="/armeapos/privacy" className="font-semibold text-corepos-gold/80 underline-offset-4 hover:underline">
+                  Kebijakan Privasi ArmeaPOS Mobile
+                </a>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={160} className="mx-auto">
+            <PhoneMockup />
+          </Reveal>
         </div>
       </section>
 
@@ -432,6 +512,11 @@ export const CorePOSPage: React.FC = () => {
               <Link to="/" className="hover:text-corepos-gold">Kembali ke Beranda</Link>
               <Link to="/project-wedding" className="hover:text-corepos-gold">Proyek Lain</Link>
             </div>
+            <div className="flex flex-col gap-2.5 text-[13px]">
+              <span className="font-bold text-corepos-gold">Legal</span>
+              {/* Halaman statis (public/armeapos/privacy) — pakai <a>, bukan <Link>, agar dimuat dari server. */}
+              <a href="/armeapos/privacy" className="hover:text-corepos-gold">Kebijakan Privasi</a>
+            </div>
           </div>
         </div>
         <div className="mx-auto mt-10 flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-white/10 px-6 pt-6 text-[12px] text-corepos-gold/40">
@@ -519,6 +604,45 @@ function PosMockup() {
 }
 
 /* Replika ringkas hero + reel /menu — cuplikan Katalog Menu Publik. */
+/** Mockup HP sederhana: layar kasir ArmeaPOS Mobile (murni CSS, tanpa gambar). */
+function PhoneMockup() {
+  const items = [
+    ['Kopi Susu Aren', '22.000'],
+    ['Caffè Latte', '34.000'],
+    ['Butter Croissant', '28.000'],
+    ['Air Mineral', '8.000'],
+  ];
+  return (
+    <div className="w-[260px] rounded-[38px] border-[10px] border-black/70 bg-black/70 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
+      <div className="overflow-hidden rounded-[28px] bg-[#eef2f8] text-[#1f2d42]">
+        <div className="bg-[#1f2d42] px-4 pb-3 pt-5">
+          <div className="text-[15px] font-extrabold text-[#f3d9b8]">Cabang Pusat</div>
+          <div className="text-[10px] text-slate-300">Kasir: Budi · offline</div>
+        </div>
+        <div className="grid grid-cols-2 gap-2 p-3">
+          {items.map(([name, price]) => (
+            <div key={name} className="rounded-xl border border-slate-200 bg-white p-2">
+              <div className="flex h-9 items-center justify-center rounded-lg bg-[#e4eef9] font-bold text-[#3d7cb8]">{name[0]}</div>
+              <div className="mt-1.5 truncate text-[10.5px] font-extrabold">{name}</div>
+              <div className="text-[10px] font-bold text-slate-500">Rp {price}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mx-3 mb-3 rounded-xl bg-[#1f2d42] px-3 py-2.5 text-[11px] font-bold text-[#f3d9b8]">
+          2 item · Lihat pesanan · Rp 61.600
+        </div>
+        <div className="flex justify-around border-t border-slate-200 bg-white py-2 text-[9px] font-semibold text-slate-500">
+          <span className="text-[#1f2d42]">Kasir</span>
+          <span>Riwayat</span>
+          <span>Produk</span>
+          <span>Laporan</span>
+          <span>Kelola</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function CatalogShowcaseMockup() {
   const featured = { name: 'Harfa Signature', price: 'Rp42.000', glyph: 'V', tint: '#f1e4d3', ink: '#b4703b', desc: 'Espresso ganda, susu creamy, karamel rumahan.' };
   const reel = [

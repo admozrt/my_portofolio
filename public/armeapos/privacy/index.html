@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kebijakan Privasi ArmeaPOS</title>
+<meta name="description" content="Kebijakan privasi aplikasi kasir ArmeaPOS untuk Android: data apa yang dipakai, di mana disimpan, dan bagaimana menghapusnya." />
+<link rel="canonical" href="https://dirakhmat.app/armeapos/privacy" />
+<link rel="icon" href="/armeapos/icon.png" />
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #eef2f8; color: #1f2d42; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: #1f2d42; color: #f3d9b8; padding: 28px 20px; }
+  header .wrap, main { max-width: 760px; margin: 0 auto; }
+  header a { color: #f3d9b8; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+  header img { width: 36px; height: 36px; border-radius: 9px; }
+  header p { margin: 8px 0 0; color: #cbd5e1; font-size: 14px; }
+  main { background: #fff; padding: 28px 24px 40px; border-radius: 0 0 16px 16px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 30px 0 8px; }
+  .muted { color: #64748b; font-size: 14px; }
+  li { margin: 4px 0; }
+  a { color: #3d7cb8; }
+  footer { max-width: 760px; margin: 0 auto; padding: 20px; color: #64748b; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/armeapos"><img src="/armeapos/icon.png" alt="" />ArmeaPOS</a>
+    <p>Aplikasi kasir offline untuk Android, sinkron lewat Google Drive milik usaha Anda.</p>
+  </div>
+</header>
+<main>
+  <h1>Kebijakan Privasi</h1>
+  <p class="muted">Berlaku sejak 15 Desember 2026</p>
+
+  <p>Kebijakan ini menjelaskan data apa yang dipakai oleh aplikasi <strong>ArmeaPOS</strong> untuk Android
+  (paket <code>app.dirakhmat.armeapos</code>), di mana data disimpan, dan bagaimana Anda mengendalikannya.
+  ArmeaPOS dikembangkan oleh Adi Rakhmatullah Ma'arif.</p>
+
+  <h2>Ringkasnya</h2>
+  <ul>
+    <li>ArmeaPOS <strong>tidak memiliki server</strong>. Kami tidak mengumpulkan, menyimpan, atau melihat data usaha Anda.</li>
+    <li>Data kasir disimpan di HP Anda dan disinkronkan hanya ke <strong>Google Drive milik akun usaha Anda sendiri</strong>.</li>
+    <li>Kami tidak menjual, menyewakan, atau membagikan data Anda kepada pihak mana pun, dan tidak memakai iklan.</li>
+  </ul>
+
+  <h2>Data yang diproses aplikasi</h2>
+  <ul>
+    <li><strong>Data usaha</strong>: nama usaha dan outlet, produk, kategori, harga, stok, transaksi, serta pengaturan struk dan pajak.</li>
+    <li><strong>Data pengguna kasir</strong>: nama, peran, dan PIN dalam bentuk hash (PIN asli tidak disimpan).</li>
+    <li><strong>Data pelanggan (opsional)</strong>: nama pemesan, nomor meja, dan nomor WhatsApp bila kasir mengisinya untuk mengirim struk digital.</li>
+    <li><strong>Akun Google</strong>: alamat email akun yang Anda hubungkan, hanya untuk ditampilkan di aplikasi dan untuk sinkronisasi.</li>
+  </ul>
+
+  <h2>Penggunaan Google Drive</h2>
+  <p>ArmeaPOS meminta izin Google Drive dengan cakupan <code>drive.file</code>. Dengan izin ini aplikasi
+  <strong>hanya dapat mengakses file yang dibuat oleh ArmeaPOS sendiri</strong> (folder <code>ArmeaPOS</code> di Drive Anda),
+  dan tidak dapat membaca file lain di Drive Anda. File tersebut dipakai untuk menyalin perubahan data antar-HP di usaha yang sama.</p>
+  <p>Penggunaan informasi yang diterima dari Google API mematuhi
+  <a href="https://developers.google.com/terms/api-services-user-data-policy">Kebijakan Data Pengguna Layanan Google API</a>,
+  termasuk persyaratan Limited Use.</p>
+
+  <h2>Fitur yang mengirim data ke luar aplikasi</h2>
+  <p>Data hanya keluar dari aplikasi bila Anda sendiri yang memintanya:</p>
+  <ul>
+    <li><strong>Kirim struk via WhatsApp</strong>: membuka WhatsApp berisi teks struk ke nomor yang diisi.</li>
+    <li><strong>Bagikan PDF/CSV</strong>: struk atau laporan dibagikan lewat menu Bagikan Android ke aplikasi yang Anda pilih.</li>
+    <li><strong>Cetak Bluetooth</strong>: struk dikirim ke printer Bluetooth yang Anda pilih. Izin Bluetooth hanya dipakai untuk ini.</li>
+  </ul>
+
+  <h2>Penyimpanan dan keamanan</h2>
+  <p>Data tersimpan di penyimpanan internal aplikasi di HP dan di folder ArmeaPOS pada Google Drive Anda. Pencadangan otomatis
+  Android untuk aplikasi ini dinonaktifkan. Akses Drive dilindungi oleh akun Google Anda; jagalah akun tersebut dan bagikan
+  hanya kepada orang yang Anda percaya.</p>
+
+  <h2>Menghapus data</h2>
+  <ul>
+    <li>Hapus data di HP: uninstall aplikasi atau hapus data aplikasi di Pengaturan Android.</li>
+    <li>Hapus data sinkron: hapus folder <code>ArmeaPOS</code> di Google Drive Anda.</li>
+    <li>Cabut akses: buka <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> dan hapus akses ArmeaPOS.</li>
+  </ul>
+
+  <h2>Anak-anak</h2>
+  <p>ArmeaPOS ditujukan untuk pelaku usaha dan tidak ditujukan untuk anak di bawah 13 tahun.</p>
+
+  <h2>Perubahan kebijakan</h2>
+  <p>Bila kebijakan ini berubah, versi terbaru akan dimuat di halaman ini dengan tanggal berlaku yang baru.</p>
+
+  <h2>Kontak</h2>
+  <p>Pertanyaan tentang privasi: <a href="mailto:adrakhmat996@gmail.com">adrakhmat996@gmail.com</a></p>
+</main>
+<footer>
+  <a href="/armeapos">ArmeaPOS</a> · <a href="/">dirakhmat.app</a>
+</footer>
+</body>
+</html>
